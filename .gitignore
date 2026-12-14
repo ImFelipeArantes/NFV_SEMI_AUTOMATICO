@@ -1,0 +1,40 @@
+# Ambientes virtuais (Virtual Environments)
+.venv/
+venv/
+env/
+ENV/
+
+# Cache e arquivos compilados do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Variáveis de ambiente e segredos (Nunca suba isso!)
+.env
+.env.*
+*.pem
+*.key
+
+# Configurações de IDEs e Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+
+# Dados, logs e bancos locais
+*.log
+*.sqlite3
+*.db
+
+# Jupyter Notebooks (checkpoints)
+.ipynb_checkpoints/
+
+# Distribuição e pacotes
+build/
+dist/
+*.egg-info/
