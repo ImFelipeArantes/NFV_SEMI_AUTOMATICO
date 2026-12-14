@@ -70,16 +70,23 @@ class TratamentoTeia:
                 ]
             df_removidas['MOTIVO'] = ''
                 
-            df_removidas.loc[((df_removidas.SERVICO == "LAN - LAN TO LAN")), "MOTIVO"] = "LAN - LAN TO LAN"
-            df_removidas.loc[((df_removidas.SERVICO == "EIN - E-ACCESS")), "MOTIVO"] = "E-ACCESS"
-            df_removidas.loc[((df_removidas.SERVICO == "LAN - LAN EPL")), "MOTIVO"] = "LAN - LAN EPL"
-            df_removidas.loc[((df_removidas.SERVICO == "LAN - LAN EPL MEF")), "MOTIVO"] = "LAN - LAN EPL MEF"
-            df_removidas.loc[((df_removidas.SERVICO == "DTN - PRIMELINK(EX.MEGADATA)")), "MOTIVO"] = "DTN - PRIMELINK(EX.MEGADATA)"
-            df_removidas.loc[((df_removidas.CAIXA == "REANÁLISE DE SEV CONTESTAÇÃO")), "MOTIVO"] = "REANÁLISE DE SEV CONTESTAÇÃO"
-            df_removidas.loc[((df_removidas.CAIXA == "ANALISE_RADIO")), "MOTIVO"] = "ANALISE_RADIO"
+            df_removidas.loc[((df_removidas.SERVICO == "LAN - LAN TO LAN") |
+                               (df_removidas.SERVICO == "EIN - E-ACCESS") |
+                                (df_removidas.SERVICO == "LAN - LAN EPL") |
+                                (df_removidas.SERVICO == "LAN - LAN EPL MEF")) |
+                                (df_removidas.SERVICO == "DTN - PRIMELINK(EX.MEGADATA)"), "MOTIVO"] = df_removidas.loc[((df_removidas.SERVICO == "LAN - LAN TO LAN") |
+                                                               (df_removidas.SERVICO == "EIN - E-ACCESS") |
+                                                                (df_removidas.SERVICO == "LAN - LAN EPL") |
+                                                                (df_removidas.SERVICO == "LAN - LAN EPL MEF")) |
+                                                                (df_removidas.SERVICO == "DTN - PRIMELINK(EX.MEGADATA)"), "SERVICO"]
+
+            df_removidas.loc[((df_removidas.CAIXA == "REANÁLISE DE SEV CONTESTAÇÃO") |
+                              (df_removidas.CAIXA == "ANALISE_RADIO")), "MOTIVO"] = df_removidas.loc[((df_removidas.CAIXA == "REANÁLISE DE SEV CONTESTAÇÃO") |
+                                                                                                      (df_removidas.CAIXA == "ANALISE_RADIO")), "CAIXA"]
+        
             df_removidas.loc[((df_removidas.VEL >= 1000)), "MOTIVO"] = "ALTAS"
             df_removidas.loc[((df_removidas.ACAO == "Upgrade")), "MOTIVO"] = "Upgrade"
-            df_removidas.loc[((df_removidas.PROJETO != "PORTFOLIO")), "MOTIVO"] = "!PORTFOLIO"
+            df_removidas.loc[((df_removidas.PROJETO != "PORTFOLIO")), "MOTIVO"] = df_removidas.loc[((df_removidas.PROJETO != "PORTFOLIO")), "PROJETO"]
             
             df_removidas[['SEV','MOTIVO']].to_excel("SEVS_REMOVIDAS.xlsx",index=False)
 
