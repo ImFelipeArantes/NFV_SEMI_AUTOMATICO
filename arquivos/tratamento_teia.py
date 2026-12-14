@@ -21,8 +21,13 @@ class TratamentoTeia:
 
         self.colunas_gaia = self.df_padrao_colunas.COLUNAS_GAIA.dropna().tolist()
 
-
-        self.df = pd.read_csv(sevs_teia, sep=';')
+        ######### LEITURA ARQUIVO TEIA
+        try:
+            print('LEITURA TEIA CSV')
+            self.df = pd.read_csv(sevs_teia, sep=';')
+        except:
+            print('LEITURA TEIA XLSX')
+            self.df = pd.read_excel(sevs_teia)
 
 
         #### TRANSFORMA VELOCIDADE EM NUMERO EX.(20Mbps -> 20)
