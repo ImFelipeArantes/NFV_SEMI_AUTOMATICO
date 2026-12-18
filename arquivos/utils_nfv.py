@@ -187,7 +187,10 @@ def primeira_analise(caminho_04,nuvens,resumosoe,restricao,resultado):
                                 info = next(iter(resumosoe.loc[resumosoe['SEV'] == value.SEV, f'{t.FACILIDADE}_INFORMACAO']), None)
                                 estacao = next(iter(resumosoe.loc[resumosoe['SEV'] == value.SEV, f'{t.FACILIDADE}_ESTACAO_ENTREGA']), None)
                                 if (viabilidade == 'VIAVEL') | (viabilidade == 'NUVEM AVALIAR CAPACIDADE'):
-                                    info = [item.strip() for item in info.removeprefix('NUVEM:').split('/')]
+                                    try:
+                                        info = [item.strip() for item in info.removeprefix('NUVEM:').split('/')]
+                                    except:
+                                        continue
                                     if t.VERIFICA_CAPACITY == 'S':
                                         if t.BASE_CAPACITY == 'FIXA':
                                             for nome_nuvem in info:
@@ -301,7 +304,10 @@ def proximo_acesso(caminho_04,nuvens,resumosoe,restricao):
                             info = next(iter(resumosoe.loc[resumosoe['SEV'] == value.SEV, f'{t.FACILIDADE}_INFORMACAO']), None)
                             estacao = next(iter(resumosoe.loc[resumosoe['SEV'] == value.SEV, f'{t.FACILIDADE}_ESTACAO_ENTREGA']), None)
                             if (viabilidade == 'VIAVEL') | (viabilidade == 'NUVEM AVALIAR CAPACIDADE'):
-                                info = [item.strip() for item in info.removeprefix('NUVEM:').split('/')]
+                                try:
+                                    info = [item.strip() for item in info.removeprefix('NUVEM:').split('/')]
+                                except:
+                                    continue
                                 if t.VERIFICA_CAPACITY == 'S':
                                     if t.BASE_CAPACITY == 'FIXA':
                                         for nome_nuvem in info:
@@ -428,7 +434,10 @@ def acesso_anterior(caminho_04,nuvens,resumosoe,restricao):
                             info = next(iter(resumosoe.loc[resumosoe['SEV'] == value.SEV, f'{t.FACILIDADE}_INFORMACAO']), None)
                             estacao = next(iter(resumosoe.loc[resumosoe['SEV'] == value.SEV, f'{t.FACILIDADE}_ESTACAO_ENTREGA']), None)
                             if (viabilidade == 'VIAVEL') | (viabilidade == 'NUVEM AVALIAR CAPACIDADE'):
-                                info = [item.strip() for item in info.removeprefix('NUVEM:').split('/')]
+                                try:
+                                    info = [item.strip() for item in info.removeprefix('NUVEM:').split('/')]
+                                except:
+                                    continue
                                 if t.VERIFICA_CAPACITY == 'S':
                                     if t.BASE_CAPACITY == 'FIXA':
                                         for nome_nuvem in info:
